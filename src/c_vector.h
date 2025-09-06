@@ -25,6 +25,14 @@ int lvx_vector_init(lvx_vector_t* vec, uint32_t initial_capacity, uint32_t eleme
 // Free all memory used by vector
 void lvx_vector_destroy(lvx_vector_t* vec);
 
+int lvx_vector_copy(lvx_vector_t* dest, const lvx_vector_t* src);
+
+lvx_vector_t* lvx_vector_create_copy(lvx_vector_t* src);
+
+int lvx_vector_move(lvx_vector_t* dest, lvx_vector_t* src);
+
+lvx_vector_t* lvx_vector_create_move(lvx_vector_t* src);
+
 // Add element to end of vector (automatically resizes if needed)
 // Returns 0 on success
 int lvx_vector_push_back(lvx_vector_t* vec, const void* element);
@@ -44,5 +52,11 @@ uint32_t lvx_vector_size(const lvx_vector_t* vec);
 
 // Get current capacity
 uint32_t lvx_vector_capacity(const lvx_vector_t* vec);
+
+// remove
+int lvx_vector_remove_at(lvx_vector_t* vec, uint32_t index);
+// insert
+int lvx_vector_insert(lvx_vector_t* vec, uint32_t index, const void* element);
+
 
 #endif //lvx_vector_H
